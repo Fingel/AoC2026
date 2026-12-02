@@ -5,8 +5,7 @@ fn main() -> std::io::Result<()> {
     let mut file = File::open("input.txt")?;
     let mut contents = String::new();
     file.read_to_string(&mut contents)?;
-    let mut ids: Vec<i32> = contents.lines().flat_map(|id| id.parse()).collect();
-    ids.sort();
+    let ids: Vec<i32> = contents.lines().flat_map(|id| id.parse()).collect();
     let mut highest_nums: Vec<i32> = vec![];
     for _ in 0..3 {
         let mut max_count = 0;
