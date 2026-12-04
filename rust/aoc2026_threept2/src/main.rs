@@ -28,8 +28,8 @@ fn find_squares(input: Vec<Vec<char>>) -> i32 {
             }
         }
     }
-    for a in &points {
-        for b in &points {
+    for (i, a) in points.iter().enumerate() {
+        for b in &points[i..] {
             if a == b {
                 continue;
             }
