@@ -42,18 +42,21 @@ fn find_squares(input: Vec<Vec<char>>) -> i32 {
             let f = ((b.0 - w.0), (b.1 - w.1));
             let mut squares_to_check = vec![];
             if points.contains(&c) && points.contains(&d) {
+                // This is one possible square
                 let square: [(i32, i32); 4] = [*a, *b, c, d];
                 squares_to_check.push(square);
             }
             if points.contains(&e) && points.contains(&f) {
+                // This is the other possible square
                 let square: [(i32, i32); 4] = [*a, *b, e, f];
                 squares_to_check.push(square);
             }
             for mut square in squares_to_check {
-                square.sort_by(|x, y| x.partial_cmp(y).unwrap());
+                square.sort_by(|x, y| x.partial_cmp(y).unwrap()); // makes us able to compare
                 if HashSet::from(square).len() < 4 {
-                    continue;
+                    continue; // if the points aren't unique, this isn't a real square
                 }
+                // Check the diagonals to make sure this isn't a rhombus
                 let diff1 = distance(square[0], square[3]);
                 let diff2 = distance(square[2], square[1]);
                 if diff1 != diff2 {
