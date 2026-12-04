@@ -33,6 +33,7 @@ fn find_squares(input: Vec<Vec<char>>) -> i32 {
                         // we would be looking past the end of the file
                         break;
                     }
+                    // Check if we have corresponding bottom corners to the current 2 points
                     let sw = input[line_i + distance][current];
                     let se = input[line_i + distance][next];
                     if sw == '#' && se == '#' {
